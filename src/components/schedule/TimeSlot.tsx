@@ -21,6 +21,8 @@ export default function TimeSlot({ hour, tasks, onSlotClick, onTaskClick }: Time
     return taskStart < slotEnd && taskEnd > slotStart;
   });
 
+  const hasOverlap = slotTasks.length > 1;
+
   return (
     <div
       className="group flex border-b border-border-subtle h-16 hover:bg-accent-glow transition-colors cursor-pointer"
@@ -29,7 +31,10 @@ export default function TimeSlot({ hour, tasks, onSlotClick, onTaskClick }: Time
       <div className="w-[72px] shrink-0 py-2 px-3 text-[11px] text-muted font-semibold border-r border-border-subtle select-none tabular-nums">
         {formatTime(timeStr)}
       </div>
-      <div className="flex-1 py-1 px-2 relative flex flex-col gap-1 overflow-hidden">
+      <div className={cn(
+        'flex-1 py-1 px-2 relative flex gap-1 overflow-hidden',
+        hasOverlap ? 'flex-row' : 'flex-col'
+      )}>
         {slotTasks.map(task => {
           const durationStr = `${formatTime(task.startTime)} – ${formatTime(task.endTime)}`;
 
@@ -38,7 +43,8 @@ export default function TimeSlot({ hour, tasks, onSlotClick, onTaskClick }: Time
               key={task.id}
               onClick={(e) => { e.stopPropagation(); onTaskClick(task); }}
               className={cn(
-                'text-left rounded-lg px-3 py-1.5 text-sm transition-all hover:shadow-md',
+                'text-left rounded-lg px-3 py-1.5 text-sm transition-all hover:shadow-md min-w-0',
+                hasOverlap ? 'flex-1' : '',
                 task.completed && 'opacity-40 line-through'
               )}
               style={{
@@ -46,8 +52,8 @@ export default function TimeSlot({ hour, tasks, onSlotClick, onTaskClick }: Time
                 borderLeft: `3px solid ${task.color}`,
               }}
             >
-              <div className="font-medium text-foreground text-xs">{task.name}</div>
-              <div className="text-[10px] text-muted">{durationStr}{task.isRecurring ? ' · recurring' : ''}</div>
+              <div className="font-medium text-foreground text-xs truncate">{task.name}</div>
+              <div className="text-[10px] text-muted truncate">{durationStr}{task.isRecurring ? ' · recurring' : ''}</div>
             </button>
           );
         })}
