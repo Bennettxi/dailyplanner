@@ -39,92 +39,58 @@ export default function TaskModal({ date, defaultTime, task, onClose }: TaskModa
   }
 
   function handleDelete() {
-    if (task) {
-      deleteTask(task.id);
-      onClose();
-    }
+    if (task) { deleteTask(task.id); onClose(); }
   }
 
   function handleDeleteAll() {
-    if (task) {
-      deleteTask(task.id, true);
-      onClose();
-    }
+    if (task) { deleteTask(task.id, true); onClose(); }
   }
 
   function toggleDay(day: DayOfWeek) {
-    setRecurringDays(prev =>
-      prev.includes(day) ? prev.filter(d => d !== day) : [...prev, day]
-    );
+    setRecurringDays(prev => prev.includes(day) ? prev.filter(d => d !== day) : [...prev, day]);
   }
+
+  const inputClass = 'w-full px-3 py-2 rounded-xl border border-border bg-surface-secondary text-foreground placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-colors text-sm';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto animate-scale-in">
-        <form onSubmit={handleSubmit} className="p-6 space-y-5">
-          {/* Header */}
+      <div className="absolute inset-0 bg-black/30 backdrop-blur-sm animate-fade-in" onClick={onClose} />
+      <div className="relative bg-surface rounded-2xl shadow-2xl border border-border w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto animate-scale-in">
+        <form onSubmit={handleSubmit} className="p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+            <h2 className="text-base font-bold text-foreground">
               {task ? 'Edit Task' : 'New Task'}
             </h2>
-            <button type="button" onClick={onClose} className="p-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+            <button type="button" onClick={onClose} className="p-1 rounded-lg hover:bg-accent-surface text-muted transition-colors">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M13 5L5 13M5 5L13 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
               </svg>
             </button>
           </div>
 
-          {/* Name */}
           <div>
-            <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Task Name</label>
-            <input
-              type="text"
-              value={name}
-              onChange={e => setName(e.target.value)}
-              placeholder="What do you need to do?"
-              className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-transparent text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              autoFocus
-            />
+            <label className="block text-xs font-semibold text-muted mb-1.5">Task Name</label>
+            <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="What do you need to do?" className={inputClass} autoFocus />
           </div>
 
-          {/* Description */}
           <div>
-            <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Description</label>
-            <textarea
-              value={description}
-              onChange={e => setDescription(e.target.value)}
-              placeholder="Add details..."
-              rows={2}
-              className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-transparent text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
-            />
+            <label className="block text-xs font-semibold text-muted mb-1.5">Description</label>
+            <textarea value={description} onChange={e => setDescription(e.target.value)} placeholder="Add details..." rows={2} className={cn(inputClass, 'resize-none')} />
           </div>
 
-          {/* Time */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Start Time</label>
-              <input
-                type="time"
-                value={startTime}
-                onChange={e => setStartTime(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-transparent text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
+              <label className="block text-xs font-semibold text-muted mb-1.5">Start Time</label>
+              <input type="time" value={startTime} onChange={e => setStartTime(e.target.value)} className={inputClass} />
             </div>
             <div>
-              <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">End Time</label>
-              <input
-                type="time"
-                value={endTime}
-                onChange={e => setEndTime(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-transparent text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
+              <label className="block text-xs font-semibold text-muted mb-1.5">End Time</label>
+              <input type="time" value={endTime} onChange={e => setEndTime(e.target.value)} className={inputClass} />
             </div>
           </div>
 
-          {/* Color */}
           <div>
-            <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Color</label>
+            <label className="block text-xs font-semibold text-muted mb-1.5">Color</label>
             <div className="flex gap-2">
               {TASK_COLORS.map(c => (
                 <button
@@ -132,25 +98,19 @@ export default function TaskModal({ date, defaultTime, task, onClose }: TaskModa
                   type="button"
                   onClick={() => setColor(c)}
                   className={cn(
-                    'w-8 h-8 rounded-full transition-all',
-                    color === c ? 'ring-2 ring-offset-2 ring-offset-white dark:ring-offset-zinc-900 scale-110' : 'hover:scale-105'
+                    'w-7 h-7 rounded-full transition-all',
+                    color === c ? 'ring-2 ring-offset-2 scale-110' : 'hover:scale-105'
                   )}
-                  style={{ backgroundColor: c, '--tw-ring-color': c } as React.CSSProperties}
+                  style={{ backgroundColor: c, '--tw-ring-color': c, '--tw-ring-offset-color': 'var(--surface)' } as React.CSSProperties}
                 />
               ))}
             </div>
           </div>
 
-          {/* Recurring */}
           <div>
             <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={isRecurring}
-                onChange={e => setIsRecurring(e.target.checked)}
-                className="w-4 h-4 rounded border-zinc-300 text-blue-500 focus:ring-blue-500"
-              />
-              <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Recurring task</span>
+              <input type="checkbox" checked={isRecurring} onChange={e => setIsRecurring(e.target.checked)} className="w-4 h-4 rounded border-border text-accent focus:ring-accent" />
+              <span className="text-xs font-semibold text-muted">Recurring task</span>
             </label>
 
             {isRecurring && (
@@ -161,11 +121,12 @@ export default function TaskModal({ date, defaultTime, task, onClose }: TaskModa
                     type="button"
                     onClick={() => toggleDay(day)}
                     className={cn(
-                      'flex-1 py-1.5 text-xs font-medium rounded-lg transition-colors',
+                      'flex-1 py-1.5 text-[10px] font-bold rounded-lg transition-all',
                       recurringDays.includes(day)
-                        ? 'bg-blue-500 text-white'
-                        : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700'
+                        ? 'text-white shadow-sm'
+                        : 'bg-surface-secondary text-muted hover:bg-accent-surface hover:text-accent'
                     )}
+                    style={recurringDays.includes(day) ? { background: 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))' } : undefined}
                   >
                     {DAY_LABELS[day]}
                   </button>
@@ -174,39 +135,28 @@ export default function TaskModal({ date, defaultTime, task, onClose }: TaskModa
             )}
           </div>
 
-          {/* Actions */}
-          <div className="flex gap-2 pt-2">
+          <div className="flex gap-2 pt-1">
             {task && (
               <>
-                <button
-                  type="button"
-                  onClick={() => { toggleComplete(task.id); onClose(); }}
-                  className="px-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
-                >
+                <button type="button" onClick={() => { toggleComplete(task.id); onClose(); }}
+                  className="px-3 py-2 text-xs rounded-xl border border-border text-muted hover:bg-accent-surface hover:text-foreground transition-colors font-medium">
                   {task.completed ? 'Undo' : 'Complete'}
                 </button>
-                <button
-                  type="button"
-                  onClick={handleDelete}
-                  className="px-3 py-2 text-sm rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-950 transition-colors"
-                >
+                <button type="button" onClick={handleDelete}
+                  className="px-3 py-2 text-xs rounded-xl text-danger hover:bg-danger/10 transition-colors font-medium">
                   Delete
                 </button>
                 {task.isRecurring && (
-                  <button
-                    type="button"
-                    onClick={handleDeleteAll}
-                    className="px-3 py-2 text-sm rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-950 transition-colors"
-                  >
+                  <button type="button" onClick={handleDeleteAll}
+                    className="px-3 py-2 text-xs rounded-xl text-danger hover:bg-danger/10 transition-colors font-medium">
                     Delete All
                   </button>
                 )}
               </>
             )}
-            <button
-              type="submit"
-              className="ml-auto px-5 py-2 text-sm font-medium rounded-lg bg-blue-500 text-white hover:bg-blue-600 transition-colors"
-            >
+            <button type="submit"
+              className="ml-auto px-5 py-2 text-xs font-bold rounded-xl text-white transition-all hover:opacity-90 shadow-sm"
+              style={{ background: 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))' }}>
               {task ? 'Save' : 'Add Task'}
             </button>
           </div>

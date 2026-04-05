@@ -1,24 +1,29 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import ScheduleView from '../components/schedule/ScheduleView';
 import HabitsPanel from '../components/habits/HabitsPanel';
+import LeftSidebar from '../components/sidebar/LeftSidebar';
 import ChatBot from '../components/chatbot/ChatBot';
 import { formatDate, cn } from '../lib/utils';
 
 type Tab = 'schedule' | 'goals';
 
 export default function Home() {
-  const [currentDate] = useState(() => formatDate(new Date()));
+  const [currentDate, setCurrentDate] = useState(() => formatDate(new Date()));
   const [activeTab, setActiveTab] = useState<Tab>('schedule');
 
+  const handleDateChange = useCallback((date: string) => {
+    setCurrentDate(date);
+  }, []);
+
   return (
-    <div className="flex flex-col h-screen">
+    <div className="flex flex-col h-screen bg-background">
       {/* Header */}
-      <header className="shrink-0 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <header className="shrink-0 bg-surface border-b border-border">
+        <div className="px-6 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-blue-500 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))' }}>
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
                 <rect x="2" y="3" width="14" height="13" rx="2" stroke="white" strokeWidth="1.5"/>
                 <path d="M2 7H16" stroke="white" strokeWidth="1.5"/>
@@ -26,18 +31,21 @@ export default function Home() {
                 <path d="M12 1V5" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
               </svg>
             </div>
-            <h1 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">Daily Planner</h1>
+            <div>
+              <h1 className="text-base font-bold text-foreground tracking-tight">Daily Planner</h1>
+              <p className="text-[11px] text-muted -mt-0.5">Plan your day, build your habits</p>
+            </div>
           </div>
 
           {/* Mobile tab switcher */}
-          <div className="flex lg:hidden bg-zinc-100 dark:bg-zinc-800 rounded-lg p-1">
+          <div className="flex lg:hidden bg-surface-secondary rounded-xl p-1 border border-border-subtle">
             <button
               onClick={() => setActiveTab('schedule')}
               className={cn(
-                'px-3 py-1.5 text-sm font-medium rounded-md transition-colors',
+                'px-3 py-1.5 text-sm font-medium rounded-lg transition-all',
                 activeTab === 'schedule'
-                  ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-sm'
-                  : 'text-zinc-500 dark:text-zinc-400'
+                  ? 'bg-surface text-foreground shadow-sm'
+                  : 'text-muted hover:text-foreground'
               )}
             >
               Schedule
@@ -45,10 +53,10 @@ export default function Home() {
             <button
               onClick={() => setActiveTab('goals')}
               className={cn(
-                'px-3 py-1.5 text-sm font-medium rounded-md transition-colors',
+                'px-3 py-1.5 text-sm font-medium rounded-lg transition-all',
                 activeTab === 'goals'
-                  ? 'bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-sm'
-                  : 'text-zinc-500 dark:text-zinc-400'
+                  ? 'bg-surface text-foreground shadow-sm'
+                  : 'text-muted hover:text-foreground'
               )}
             >
               Goals
@@ -57,22 +65,29 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Main content */}
+      {/* Main content — 3 column layout */}
       <main className="flex-1 flex overflow-hidden">
-        {/* Schedule - always visible on desktop, toggleable on mobile */}
+        {/* Left sidebar — mini calendar & summary */}
+        <LeftSidebar currentDate={currentDate} onDateChange={handleDateChange} />
+
+        {/* Center — schedule */}
         <div className={cn(
-          'flex-1 overflow-hidden relative',
+          'flex-1 overflow-hidden p-4 min-w-0',
           activeTab !== 'schedule' && 'hidden lg:block'
         )}>
-          <ScheduleView />
+          <div className="glass h-full flex flex-col overflow-hidden">
+            <ScheduleView currentDate={currentDate} onDateChange={handleDateChange} />
+          </div>
         </div>
 
-        {/* Goals sidebar - always visible on desktop, toggleable on mobile */}
+        {/* Right sidebar — goals */}
         <div className={cn(
-          'w-full lg:w-80 lg:border-l border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950',
-          activeTab !== 'goals' && 'hidden lg:block'
+          'w-full lg:w-80 shrink-0 p-4 pl-0 hidden lg:block',
+          activeTab === 'goals' && '!block p-4'
         )}>
-          <HabitsPanel currentDate={currentDate} />
+          <div className="glass h-full flex flex-col overflow-hidden">
+            <HabitsPanel currentDate={currentDate} />
+          </div>
         </div>
       </main>
 

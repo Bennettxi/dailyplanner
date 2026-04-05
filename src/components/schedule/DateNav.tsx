@@ -27,34 +27,34 @@ export default function DateNav({ currentDate, onDateChange }: DateNavProps) {
   }
 
   return (
-    <div className="flex items-center justify-between py-4 px-2">
-      <div className="flex items-center gap-3">
+    <div className="flex items-center justify-between py-3 px-4 border-b border-border-subtle">
+      <div className="flex items-center gap-2">
         <button
           onClick={() => navigate(-1)}
-          className="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-zinc-600 dark:text-zinc-400"
+          className="p-1.5 rounded-lg hover:bg-accent-surface text-muted hover:text-accent transition-colors"
           aria-label="Previous day"
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M11 13L7 9L11 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </button>
 
-        <div className="text-center min-w-[200px]">
-          <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
+        <div className="text-center min-w-[180px]">
+          <h2 className="text-lg font-bold text-foreground leading-tight">
             {WEEKDAYS[date.getDay()]}
           </h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs text-muted">
             {MONTHS[date.getMonth()]} {date.getDate()}, {date.getFullYear()}
           </p>
         </div>
 
         <button
           onClick={() => navigate(1)}
-          className="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors text-zinc-600 dark:text-zinc-400"
+          className="p-1.5 rounded-lg hover:bg-accent-surface text-muted hover:text-accent transition-colors"
           aria-label="Next day"
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M7 13L11 9L7 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </button>
       </div>
@@ -63,17 +63,12 @@ export default function DateNav({ currentDate, onDateChange }: DateNavProps) {
         {!isToday && (
           <button
             onClick={goToToday}
-            className="text-sm px-3 py-1.5 rounded-lg bg-blue-500 text-white hover:bg-blue-600 transition-colors font-medium"
+            className="text-xs px-3 py-1.5 rounded-lg font-semibold text-white transition-all hover:opacity-90 shadow-sm"
+            style={{ background: 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))' }}
           >
             Today
           </button>
         )}
-        <input
-          type="date"
-          value={currentDate}
-          onChange={(e) => onDateChange(e.target.value)}
-          className="text-sm px-2 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-transparent text-zinc-600 dark:text-zinc-400 cursor-pointer"
-        />
       </div>
     </div>
   );

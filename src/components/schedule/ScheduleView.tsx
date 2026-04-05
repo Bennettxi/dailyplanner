@@ -12,8 +12,12 @@ const START_HOUR = 6;
 const END_HOUR = 23;
 const SLOT_HEIGHT = 64;
 
-export default function ScheduleView() {
-  const [currentDate, setCurrentDate] = useState(() => formatDate(new Date()));
+interface ScheduleViewProps {
+  currentDate: string;
+  onDateChange: (date: string) => void;
+}
+
+export default function ScheduleView({ currentDate, onDateChange }: ScheduleViewProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTime, setModalTime] = useState('09:00');
   const [editingTask, setEditingTask] = useState<Task | null>(null);
@@ -45,10 +49,10 @@ export default function ScheduleView() {
   }
 
   return (
-    <div className="flex flex-col h-full">
-      <DateNav currentDate={currentDate} onDateChange={setCurrentDate} />
+    <>
+      <DateNav currentDate={currentDate} onDateChange={onDateChange} />
 
-      <div ref={scrollRef} className="flex-1 overflow-y-auto border-t border-zinc-200 dark:border-zinc-800 relative">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto relative">
         <NowIndicator startHour={START_HOUR} currentDate={currentDate} />
 
         {hours.map(hour => (
@@ -70,7 +74,7 @@ export default function ScheduleView() {
           onClose={() => { setModalOpen(false); setEditingTask(null); }}
         />
       )}
-    </div>
+    </>
   );
 }
 
@@ -95,8 +99,8 @@ function NowIndicator({ startHour, currentDate }: { startHour: number; currentDa
   return (
     <div className="absolute left-0 right-0 z-10 pointer-events-none" style={{ top: `${top}px` }}>
       <div className="flex items-center">
-        <div className="w-2.5 h-2.5 rounded-full bg-red-500 -ml-1" />
-        <div className="flex-1 h-[2px] bg-red-500" />
+        <div className="w-2.5 h-2.5 rounded-full bg-danger -ml-1 shadow-sm" />
+        <div className="flex-1 h-[2px] bg-danger/70" />
       </div>
     </div>
   );

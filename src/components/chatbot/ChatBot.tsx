@@ -61,7 +61,6 @@ export default function ChatBot() {
 
       const data = await res.json();
 
-      // If the API returned a task to create
       if (data.task) {
         addTask({
           name: data.task.task_name,
@@ -101,53 +100,56 @@ export default function ChatBot() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          'fixed bottom-6 right-6 w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all z-40 hover:scale-105',
+          'fixed bottom-6 right-6 w-13 h-13 rounded-2xl shadow-lg flex items-center justify-center transition-all z-40 hover:scale-105',
           isOpen
-            ? 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300'
-            : 'bg-blue-500 text-white hover:bg-blue-600'
+            ? 'bg-surface border border-border text-muted'
+            : 'text-white hover:opacity-90'
         )}
+        style={!isOpen ? { background: 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))' } : undefined}
       >
         {isOpen ? (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <path d="M16 6L6 16M6 6L16 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
           </svg>
         ) : (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <path d="M19 10.5a7.38 7.38 0 01-.8 3.4 7.5 7.5 0 01-6.7 4.1 7.38 7.38 0 01-3.4-.8L3 19l1.8-5.1a7.38 7.38 0 01-.8-3.4A7.5 7.5 0 018.1 3.4 7.38 7.38 0 0111.5 3h.4A7.48 7.48 0 0119 10.1v.4z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         )}
       </button>
 
       {/* Chat panel */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 w-96 max-h-[500px] bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col z-40 animate-slide-up-fade overflow-hidden">
+        <div className="fixed bottom-22 right-6 w-96 max-h-[480px] bg-surface rounded-2xl shadow-2xl border border-border flex flex-col z-40 animate-slide-up-fade overflow-hidden">
           {/* Header */}
-          <div className="px-4 py-3 border-b border-zinc-200 dark:border-zinc-800">
-            <h3 className="font-bold text-zinc-900 dark:text-zinc-100">Schedule Assistant</h3>
-            <p className="text-xs text-zinc-400">Tell me what you need to schedule</p>
+          <div className="px-4 py-3 border-b border-border-subtle" style={{ background: 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))' }}>
+            <h3 className="font-bold text-white text-sm">Schedule Assistant</h3>
+            <p className="text-[10px] text-white/70">Tell me what you need to schedule</p>
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-[200px]">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-[180px]">
             {messages.map(msg => (
               <div key={msg.id} className={cn('flex', msg.role === 'user' ? 'justify-end' : 'justify-start')}>
                 <div className={cn(
-                  'max-w-[80%] px-3 py-2 rounded-2xl text-sm',
+                  'max-w-[80%] px-3 py-2 rounded-2xl text-xs leading-relaxed',
                   msg.role === 'user'
-                    ? 'bg-blue-500 text-white rounded-br-md'
-                    : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 rounded-bl-md'
-                )}>
+                    ? 'text-white rounded-br-md'
+                    : 'bg-surface-secondary text-foreground rounded-bl-md border border-border-subtle'
+                )}
+                  style={msg.role === 'user' ? { background: 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))' } : undefined}
+                >
                   {msg.content}
                 </div>
               </div>
             ))}
             {isLoading && (
               <div className="flex justify-start">
-                <div className="bg-zinc-100 dark:bg-zinc-800 px-4 py-2 rounded-2xl rounded-bl-md">
+                <div className="bg-surface-secondary px-4 py-2 rounded-2xl rounded-bl-md border border-border-subtle">
                   <div className="flex gap-1">
-                    <span className="w-2 h-2 rounded-full bg-zinc-400 animate-bounce" style={{ animationDelay: '0ms' }} />
-                    <span className="w-2 h-2 rounded-full bg-zinc-400 animate-bounce" style={{ animationDelay: '150ms' }} />
-                    <span className="w-2 h-2 rounded-full bg-zinc-400 animate-bounce" style={{ animationDelay: '300ms' }} />
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent animate-bounce" style={{ animationDelay: '0ms' }} />
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent animate-bounce" style={{ animationDelay: '150ms' }} />
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent animate-bounce" style={{ animationDelay: '300ms' }} />
                   </div>
                 </div>
               </div>
@@ -156,7 +158,7 @@ export default function ChatBot() {
           </div>
 
           {/* Input */}
-          <div className="p-3 border-t border-zinc-200 dark:border-zinc-800">
+          <div className="p-3 border-t border-border-subtle">
             <div className="flex gap-2">
               <input
                 type="text"
@@ -164,15 +166,16 @@ export default function ChatBot() {
                 onChange={e => setInput(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && handleSend()}
                 placeholder="e.g., Doctor's appt Friday at 3pm"
-                className="flex-1 px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-transparent text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="flex-1 px-3 py-2 rounded-xl border border-border bg-surface-secondary text-xs text-foreground placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-colors"
               />
               <button
                 onClick={handleSend}
                 disabled={isLoading || !input.trim()}
-                className="px-3 py-2 rounded-xl bg-blue-500 text-white hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="px-3 py-2 rounded-xl text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all hover:opacity-90"
+                style={{ background: 'linear-gradient(135deg, var(--gradient-start), var(--gradient-end))' }}
               >
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                  <path d="M16 2L8 10M16 2L11 16L8 10M16 2L2 7L8 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M14 2L7 9M14 2L10 14L7 9M14 2L2 6L7 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </button>
             </div>
