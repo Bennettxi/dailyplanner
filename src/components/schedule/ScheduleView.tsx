@@ -10,6 +10,7 @@ import TaskModal from '../modal/TaskModal';
 
 const START_HOUR = 6;
 const END_HOUR = 23;
+const SLOT_HEIGHT = 64;
 
 export default function ScheduleView() {
   const [currentDate, setCurrentDate] = useState(() => formatDate(new Date()));
@@ -23,13 +24,11 @@ export default function ScheduleView() {
   const hours = Array.from({ length: END_HOUR - START_HOUR + 1 }, (_, i) => START_HOUR + i);
 
   useEffect(() => {
-    // Scroll to current hour on load
     if (scrollRef.current) {
       const now = new Date();
       const currentHour = now.getHours();
       const targetHour = Math.max(currentHour - 1, START_HOUR);
-      const slotHeight = 64;
-      scrollRef.current.scrollTop = (targetHour - START_HOUR) * slotHeight;
+      scrollRef.current.scrollTop = (targetHour - START_HOUR) * SLOT_HEIGHT;
     }
   }, []);
 
@@ -49,8 +48,7 @@ export default function ScheduleView() {
     <div className="flex flex-col h-full">
       <DateNav currentDate={currentDate} onDateChange={setCurrentDate} />
 
-      <div ref={scrollRef} className="flex-1 overflow-y-auto border-t border-zinc-200 dark:border-zinc-800">
-        {/* Current time indicator */}
+      <div ref={scrollRef} className="flex-1 overflow-y-auto border-t border-zinc-200 dark:border-zinc-800 relative">
         <NowIndicator startHour={START_HOUR} currentDate={currentDate} />
 
         {hours.map(hour => (
@@ -87,9 +85,10 @@ function NowIndicator({ startHour, currentDate }: { startHour: number; currentDa
 
   if (!isToday) return null;
 
-  const minutes = now.getHours() * 60 + now.getMinutes();
-  const startMinutes = startHour * 60;
-  const top = ((minutes - startMinutes) / 60) * 64;
+  const hours = now.getHours();
+  const minutes = now.getMinutes();
+  const totalMinutesSinceStart = (hours - startHour) * 60 + minutes;
+  const top = (totalMinutesSinceStart / 60) * SLOT_HEIGHT;
 
   if (top < 0) return null;
 

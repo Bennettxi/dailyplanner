@@ -23,7 +23,7 @@ export default function TimeSlot({ hour, tasks, onSlotClick, onTaskClick }: Time
 
   return (
     <div
-      className="group flex border-b border-zinc-200 dark:border-zinc-800 min-h-[64px] hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors cursor-pointer"
+      className="group flex border-b border-zinc-200 dark:border-zinc-800 h-16 hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors cursor-pointer"
       onClick={() => onSlotClick(timeStr)}
     >
       <div className="w-20 shrink-0 py-2 px-3 text-sm text-zinc-400 dark:text-zinc-500 font-medium border-r border-zinc-200 dark:border-zinc-800 select-none">
